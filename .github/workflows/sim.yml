@@ -1,0 +1,13 @@
+name: sim
+on: pull_request
+permissions: 
+  contents: read
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: iverilogをインストール
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: シミュレーションを実行
+        run: make sim
