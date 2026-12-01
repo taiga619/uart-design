@@ -53,7 +53,8 @@ always @(posedge clk or negedge rst_n)
   cnt <= (cnt >= BIT_CLKS - 1) ? 16'd0 : cnt + 16'd1;
   if(cnt == BIT_CLKS -1) begin 
    k <= k + 4'd1;
-   tx <= (k <= 7) ? sh[k] : 1'd1;
+// tx <= (k <= 7) ? sh[k] : 1'd1;
+   tx <= (k <= 7) ? sh[k] : 1'd0;
    busy <= (k == 9) ? 1'd0 : 1'd1;
   end
  end 
