@@ -102,6 +102,7 @@ initial begin
   check_idle(2);
 
   $display("UART送信: NG=%0d", ng);
+  if(ng != 0) $fatal(1, "ng=%d", ng);
   $finish;
 end
 endmodule
