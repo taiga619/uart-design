@@ -79,6 +79,9 @@ initial begin
   check_idle(2);
   send(8'hA5, 3*B + 2);          // 送信中に start を出しても、無視される
   check_idle(2);
+  // REQ-TX-003: ストップビット中(t=37〜40)にも start=1を出し、元データの送信と送信終了を確認する
+  send(8'h69, 9*B + 2);
+  check_idle(2);
 
   // 非同期リセット: 送信中、クロックの立ち上がりを待たずに tx=1, busy=0 に戻るか
   @(negedge clk); start = 1; data = 8'h55;
